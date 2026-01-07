@@ -2,80 +2,670 @@
 @tailwind components;
 @tailwind utilities;
 
-/* GLOBAL RESET */
-html, body, #root {
-  height: 100%;
-  width: 100%;
-  margin: 0;
+/* Your custom styles */
+:root {
+  --primary: #2f80ed;
+}
+/* ===== GLOBAL APP BACKGROUND ===== */
+.app-shell {
+  min-height: 100vh;
+  background: linear-gradient(
+    180deg,
+    #f8fafc 0%,
+    #eef2ff 100%
+  );
+}
+
+/* ===== PAGE WRAPPER ===== */
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+/* ===== SECTION HEADERS ===== */
+.section-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+/* ===== Doctor Cards ===== */
+
+.doctor-card {
   padding: 0;
-  overflow: hidden; /* prevents dragging and scrolling bounce */
-  background-color: #f1f5f9;
+  overflow: hidden;
+  transition: all 0.3s ease;
 }
 
-/* Smooth scroll for inner pages */
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
-  font-family: 'Inter', sans-serif;
+.doctor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
 }
 
-/* Disable accidental text selection drag */
-* {
-  user-select: none;
+/* Image */
+.doctor-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
 }
 
-/* Input styling */
-.input-dark {
+.doctor-image img {
   width: 100%;
-  padding: 14px;
-  background-color: #4b5563;
-  border-radius: 10px;
-  color: white;
-  font-size: 15px;
-  outline: none;
-  border: none;
+  height: 100%;
+  object-fit: cover;
 }
 
-.input-dark::placeholder {
-  color: #cbd5e1;
+/* Verified badge */
+.verified-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #ecfeff;
+  color: #0369a1;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
-.input {
+/* Content */
+.doctor-content {
+  padding: 20px;
+}
+
+.doctor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.specialization {
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.experience {
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.fee {
+  font-weight: 600;
+  margin: 14px 0;
+}
+
+/* CTA */
+.consult-btn {
   width: 100%;
   padding: 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  outline: none;
-  font-size: 15px;
-  transition: 0.2s;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
 }
 
-.input:focus {
-  border-color: #056191;
-  box-shadow: 0 0 0 3px rgba(5, 97, 145, 0.25);
+.consult-btn:hover {
+  opacity: 0.95;
 }
-.nav-item {
-  @apply px-4 py-3 rounded-xl font-medium text-gray-700 hover:bg-slate-100 transition;
+/* ===============================
+   DOCTORS PAGE – INDUSTRY UI
+================================ */
+
+.doctor-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
 }
 
-.nav-item.active {
-  @apply bg-blue-600 text-white shadow;
+.doctor-header {
+  margin-bottom: 32px;
 }
-html, body, #root {
-  height: 100%;
-  width: 100%;
-  margin: 0;
+
+.doctor-header h1 {
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.doctor-header p {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* GRID */
+.doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* CARD */
+.doctor-card {
   padding: 0;
-  overflow-x: hidden; /* keep horizontal hidden */
-  overflow-y: auto;   /* allow vertical scrolling */
-  background-color: #f1f5f9;
-}
-@keyframes wiggle {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(15deg); }
+  overflow: hidden;
+  transition: all 0.3s ease;
 }
 
-.animate-wiggle {
-  animation: wiggle 1s infinite ease-in-out;
+.doctor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+}
+
+/* IMAGE */
+.doctor-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.doctor-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(1.05);
+  transition: transform 0.4s ease;
+}
+
+.doctor-card:hover .doctor-image img {
+  transform: scale(1.05);
+}
+
+/* VERIFIED BADGE */
+.verified {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #ecfeff;
+  color: #0369a1;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+
+/* CONTENT */
+.doctor-content {
+  padding: 20px;
+}
+
+.doctor-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.doctor-title h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.specialization {
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.experience {
+  font-size: 14px;
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.fee {
+  font-weight: 600;
+  margin: 14px 0;
+}
+
+/* CTA */
+.consult-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.consult-btn:hover {
+  opacity: 0.95;
+}
+/* ===============================
+   DOCTORS PAGE – INDUSTRY UI
+================================ */
+
+.doctor-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.doctor-header {
+  margin-bottom: 32px;
+}
+
+.doctor-header h1 {
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.doctor-header p {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* GRID */
+.doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* CARD */
+.doctor-card {
+  padding: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.doctor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+}
+
+/* IMAGE */
+.doctor-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.doctor-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(1.05);
+  transition: transform 0.4s ease;
+}
+
+.doctor-card:hover .doctor-image img {
+  transform: scale(1.05);
+}
+
+/* VERIFIED BADGE */
+.verified {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #ecfeff;
+  color: #0369a1;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+
+/* CONTENT */
+.doctor-content {
+  padding: 20px;
+}
+
+.doctor-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.doctor-title h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.specialization {
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.experience {
+  font-size: 14px;
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.fee {
+  font-weight: 600;
+  margin: 14px 0;
+}
+
+/* CTA */
+.consult-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.consult-btn:hover {
+  opacity: 0.95;
+}
+/* ===============================
+   DOCTORS PAGE – INDUSTRY UI
+================================ */
+
+.doctor-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.doctor-header {
+  margin-bottom: 32px;
+}
+
+.doctor-header h1 {
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.doctor-header p {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* GRID */
+.doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* CARD */
+.doctor-card {
+  padding: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.doctor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+}
+
+/* IMAGE */
+.doctor-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.doctor-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(1.05);
+  transition: transform 0.4s ease;
+}
+
+.doctor-card:hover .doctor-image img {
+  transform: scale(1.05);
+}
+
+/* VERIFIED BADGE */
+.verified {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #ecfeff;
+  color: #0369a1;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+
+/* CONTENT */
+.doctor-content {
+  padding: 20px;
+}
+
+.doctor-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.doctor-title h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.specialization {
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.experience {
+  font-size: 14px;
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.fee {
+  font-weight: 600;
+  margin: 14px 0;
+}
+
+/* CTA */
+.consult-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.consult-btn:hover {
+  opacity: 0.95;
+}
+.icon-btn {
+  background: #f1f5f9;
+  border: none;
+  padding: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: #e2e8f0;
+}
+
+.icon-btn.danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.icon-btn.danger:hover {
+  background: #fecaca;
+}
+/* ===============================
+   LOGIN PAGE (PROFESSIONAL)
+================================ */
+
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  background: #f9fafb;
+}
+
+/* LEFT PANEL */
+.login-left {
+  flex: 1;
+  background: #0b6aa2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.login-left img {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 20px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* RIGHT PANEL */
+.login-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CARD */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+}
+
+/* TABS */
+.login-tabs {
+  display: flex;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 24px;
+}
+
+.login-tabs button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #9ca3af;
+}
+
+.login-tabs button.active {
+  color: #0b6aa2;
+  border-bottom: 3px solid #0b6aa2;
+  font-weight: 600;
+}
+
+.login-tabs button:disabled {
+  cursor: not-allowed;
+}
+
+/* FORM */
+.login-form .field {
+  margin-bottom: 18px;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  font-size: 15px;
+}
+
+.login-form input:focus {
+  outline: none;
+  border-color: #0b6aa2;
+}
+
+/* FORGOT */
+.forgot {
+  text-align: right;
+  font-size: 14px;
+  color: #0b6aa2;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+/* BUTTON */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: #0b6aa2;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.login-btn:hover {
+  background: #095a8c;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .login-page {
+    flex-direction: column;
+  }
+
+  .login-left {
+    display: none;
+  }
 }

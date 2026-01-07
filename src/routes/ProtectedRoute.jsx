@@ -1,28 +1,18 @@
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-export default function ProtectedRoute({ allowedRoles }) {
-  const { user, loading } = useAuth();
+export default function ProtectedRoute({ children, allowedRoles }) {
+  const { isAuthenticated, role, loading } = useAuth();
 
-  // ⏳ Prevent flicker on refresh
-  if (loading) {
-    return (
-      <div className="flex h-screen items-center justify-center text-slate-500">
-        Loading...
-      </div>
-    );
+  if (loading) return null;
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
   }
 
-  // 🔒 Not logged in
-  if (!user) {
-    return <Navigate to="/auth" replace />;
+  if (allowedRoles && !allowedRoles.includes(role)) {
+    return <Navigate to="/unauthorized" replace />;
   }
 
-  // 🚫 Logged in but wrong role
-  if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return <Navigate to="/" replace />;
-  }
-
-  // ✅ Authorized
-  return <Outlet />;
+  return children;
 }

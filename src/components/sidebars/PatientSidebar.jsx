@@ -1,121 +1,82 @@
-import React from "react";
-import { NavLink, useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+import { NavLink } from "react-router-dom";
 import {
-  Home,
+  LayoutDashboard,
   Stethoscope,
   Calendar,
   FileText,
-  LogOut,
+  CreditCard,
+  User,
 } from "lucide-react";
 
+const nav = [
+  {
+    to: "/patient/dashboard",
+    label: "Dashboard",
+    icon: <LayoutDashboard size={16} />,
+  },
+  {
+    to: "/patient/find-doctors",   // ✅ FIXED
+    label: "Find Doctors",
+    icon: <Stethoscope size={16} />,
+  },
+  {
+    to: "/patient/appointments",
+    label: "Appointments",
+    icon: <Calendar size={16} />,
+  },
+  {
+    to: "/patient/records",
+    label: "Medical Records",
+    icon: <FileText size={16} />,
+  },
+  {
+    to: "/patient/payments",       // ✅ FIXED
+    label: "Payments",
+    icon: <CreditCard size={16} />,
+  },
+  {
+    to: "/patient/profile",
+    label: "Profile",
+    icon: <User size={16} />,
+  },
+];
+
 export default function PatientSidebar() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-
-  // 🔒 Role safety
-  if (!user || user.role !== "PATIENT") return null;
-
   return (
-    <aside className="w-72 bg-white border-r shadow-md flex flex-col p-6 h-full">
-
-      {/* Branding */}
-      <h1 className="text-2xl font-extrabold text-sky-700">MedVault</h1>
-      <p className="text-xs text-slate-500 -mt-1">Clinical Data Vault</p>
-      <p className="text-xs font-bold text-sky-600 mt-3 tracking-widest">
-        PATIENT PANEL
-      </p>
-
-      {/* Profile */}
-      <div className="flex flex-col items-center text-center my-8">
-        <div className="w-24 h-24 rounded-full border-4 border-blue-400 shadow
-                        flex items-center justify-center text-3xl font-bold text-blue-600 bg-blue-50">
-          P
-        </div>
-
-        <h2 className="mt-3 text-lg font-semibold">
-          Patient #{user.userId}
-        </h2>
-
-        <p className="text-gray-500 text-sm">MedVault Member</p>
-
-        <span className="mt-2 text-green-600 bg-green-100 px-3 py-1 rounded-full text-xs">
-          ● Online
-        </span>
-      </div>
-
-      {/* Navigation */}
-      <nav className="flex flex-col gap-2 text-sm font-medium text-slate-700">
-        <NavLink
-          to="/patient"
-          end
-          className={({ isActive }) =>
-            `flex items-center gap-3 px-4 py-3 rounded-xl transition ${
-              isActive
-                ? "bg-sky-600 text-white"
-                : "hover:bg-blue-50"
-            }`
-          }
-        >
-          <Home size={18} />
-          Dashboard
-        </NavLink>
-
-        <NavLink
-          to="/patient/consult"
-          className={({ isActive }) =>
-            `flex items-center gap-3 px-4 py-3 rounded-xl transition ${
-              isActive
-                ? "bg-sky-600 text-white"
-                : "hover:bg-blue-50"
-            }`
-          }
-        >
-          <Stethoscope size={18} />
-          Consult Online
-        </NavLink>
-
-        <NavLink
-          to="/patient/appointments"
-          className={({ isActive }) =>
-            `flex items-center gap-3 px-4 py-3 rounded-xl transition ${
-              isActive
-                ? "bg-sky-600 text-white"
-                : "hover:bg-blue-50"
-            }`
-          }
-        >
-          <Calendar size={18} />
-          My Appointments
-        </NavLink>
-
-        <NavLink
-          to="/patient/records"
-          className={({ isActive }) =>
-            `flex items-center gap-3 px-4 py-3 rounded-xl transition ${
-              isActive
-                ? "bg-sky-600 text-white"
-                : "hover:bg-blue-50"
-            }`
-          }
-        >
-          <FileText size={18} />
-          Medical Records
-        </NavLink>
-      </nav>
-
-      {/* Logout */}
-      <button
-        onClick={() => {
-          logout();
-          navigate("/auth");
+    <div style={{ padding: 16 }}>
+      <h2
+        style={{
+          fontSize: 16,
+          fontWeight: 700,
+          marginBottom: 20,
         }}
-        className="mt-auto bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl
-                   font-semibold flex items-center justify-center gap-2"
       >
-        <LogOut size={18} />
-        Logout
-      </button>
-    </aside>
+        Patient Panel
+      </h2>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+        {nav.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            style={({ isActive }) => ({
+              display: "flex",
+              alignItems: "center",
+              gap: 12,
+              padding: "10px 14px",
+              borderRadius: 8,
+              fontSize: 14,
+              fontWeight: 500,
+              textDecoration: "none",
+              color: isActive ? "#2563eb" : "#334155",
+              background: isActive ? "#e0e7ff" : "transparent",
+            })}
+          >
+            {item.icon}
+            {item.label}
+          </NavLink>
+        ))}
+      </div>
+    </div>
   );
 }

@@ -1,72 +1,64 @@
-import React, { useEffect, useState } from "react";
-import DashboardLayout from "../../components/ui/DashboardLayout";
-import api from "../../api/axios";
+import { useEffect, useState } from "react";
+import Card from "../../components/ui/Card";
+import {
+  getNotifications,
+  markAsRead,
+  clearNotifications,
+} from "../../services/notificationService";
 
 export default function Notifications() {
   const [notifications, setNotifications] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  const loadNotifications = async () => {
-    try {
-      setLoading(true);
-      const res = await api.get("/notifications");
-      setNotifications(Array.isArray(res.data) ? res.data : []);
-    } catch (err) {
-      console.error("Failed to load notifications", err);
-      setError("Unable to load notifications");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   useEffect(() => {
     loadNotifications();
   }, []);
 
+  const loadNotifications = async () => {
+    const res = await getNotifications();
+    setNotifications(res);
+  };
+
+  const handleClear = async () => {
+    await clearNotifications();
+    setNotifications([]);
+  };
+
   return (
-    <DashboardLayout
-      title="Notifications"
-      subtitle="Stay updated with alerts and system updates"
-    >
-      <div className="mt-6 space-y-4">
+    <div className="max-w-3xl space-y-6">
+      <div className="flex justify-between items-center">
+        <h2 className="text-2xl font-semibold">Notifications</h2>
 
-        {loading && (
-          <p className="text-sm text-slate-400">Loading notifications...</p>
-        )}
-
-        {error && (
-          <p className="text-sm text-rose-500">{error}</p>
-        )}
-
-        {!loading && notifications.length === 0 && (
-          <p className="text-sm text-slate-400">
-            You have no notifications.
-          </p>
-        )}
-
-        {notifications.map((n) => (
-          <div
-            key={n.id}
-            className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm"
-          >
-            <p className="text-sm font-semibold text-slate-800">
-              {n.title || "Notification"}
-            </p>
-
-            <p className="text-sm text-slate-600 mt-1">
-              {n.message || "No message provided"}
-            </p>
-
-            {n.createdAt && (
-              <p className="text-[11px] text-slate-400 mt-2">
-                {new Date(n.createdAt).toLocaleString()}
-              </p>
-            )}
-          </div>
-        ))}
-
+        <button
+          onClick={handleClear}
+          className="text-sm text-blue-600 hover:underline"
+        >
+          Clear All
+        </button>
       </div>
-    </DashboardLayout>
+
+      {notifications.length === 0 && (
+        <p className="text-slate-500">No notifications</p>
+      )}
+
+      {notifications.map((n) => (
+        <Card
+          key={n.id}
+          className="p-4 flex justify-between items-start"
+        >
+          <div>
+            <p className="font-medium">{n.title}</p>
+            <p className="text-sm text-slate-500">{n.message}</p>
+            <p className="text-xs text-slate-400 mt-1">{n.time}</p>
+          </div>
+
+          <button
+            onClick={() => markAsRead(n.id)}
+            className="text-xs text-blue-600 hover:underline"
+          >
+            Mark read
+          </button>
+        </Card>
+      ))}
+    </div>
   );
 }

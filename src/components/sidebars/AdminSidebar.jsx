@@ -1,161 +1,147 @@
-import React from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
-  UserPlus,
-  Users,
-  CalendarDays,
-  Settings,
   Stethoscope,
+  Users,
+  Calendar,
+  CreditCard,
+  ShieldCheck,
+  FileSearch,
+  Bell,
+  Settings,
+  LogOut,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
+/* ================= STYLES ================= */
+
+const navItem = ({ isActive }) => ({
+  display: "flex",
+  alignItems: "center",
+  gap: "12px",
+  padding: "12px 14px",
+  borderRadius: "8px",
+  textDecoration: "none",
+  fontSize: "14px",
+  fontWeight: 500,
+  color: isActive ? "#1d4ed8" : "#334155",
+  backgroundColor: isActive ? "#e0e7ff" : "transparent",
+});
+
+const sectionTitle = {
+  fontSize: "11px",
+  fontWeight: 700,
+  color: "#64748b",
+  letterSpacing: "0.08em",
+  margin: "24px 0 8px",
+};
+
+/* ================= COMPONENT ================= */
+
 export default function AdminSidebar() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-
-  // Safety: do not render for non-admin
-  if (!user || user.role !== "ADMIN") return null;
-
-  // Fallback avatar
-  const avatarUrl =
-    user.avatar ||
-    "https://cdn3d.iconscout.com/3d/premium/thumb/admin-3d-avatar-10109234-8204495.png";
+  const { logout } = useAuth();
 
   return (
-    <div className="w-72 bg-white h-full flex flex-col border-r shadow-md overflow-y-auto">
-
-      {/* Profile */}
-      <div className="flex flex-col items-center py-8 border-b">
-        <img
-          src={avatarUrl}
-          alt="Admin Avatar"
-          className="w-24 h-24 rounded-full object-cover border-4 border-blue-500 shadow-lg"
-        />
-
-        <h2 className="mt-4 text-lg font-semibold text-gray-900">
-          Admin #{user.userId}
-        </h2>
-
-        <p className="text-gray-500 text-sm">Administrator</p>
-
-        <span className="mt-2 text-green-700 bg-green-100 px-3 py-1 text-xs rounded-full">
-          ● Online
-        </span>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+      }}
+    >
+      {/* HEADER */}
+      <div style={{ marginBottom: 32 }}>
+        <h1 style={{ fontSize: 18, fontWeight: 700, color: "#0f172a" }}>
+          MedVault
+        </h1>
+        <p style={{ fontSize: 12, color: "#64748b" }}>
+          Hospital Admin Console
+        </p>
       </div>
 
-      {/* Menu */}
-      <nav className="px-6 mt-6 flex flex-col gap-6">
+      {/* DASHBOARD */}
+      <NavLink to="/admin/dashboard" style={navItem}>
+        <LayoutDashboard size={16} />
+        Dashboard
+      </NavLink>
 
-        {/* Overview */}
-        <div>
-          <p className="text-xs font-semibold text-gray-400 mb-2">OVERVIEW</p>
-          <NavLink
-            to="/admin"
-            end
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${
-                isActive
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-700 hover:bg-blue-50"
-              }`
-            }
-          >
-            <LayoutDashboard size={18} />
-            Dashboard
-          </NavLink>
-        </div>
+      {/* USER MANAGEMENT */}
+      <div style={sectionTitle}>USER MANAGEMENT</div>
 
-        {/* Management */}
-        <div>
-          <p className="text-xs font-semibold text-gray-400 mb-2">MANAGEMENT</p>
+      <NavLink to="/admin/doctors" style={navItem}>
+        <Stethoscope size={16} />
+        Doctors
+      </NavLink>
 
-          <NavLink
-            to="/admin/doctors"
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${
-                isActive
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-700 hover:bg-blue-50"
-              }`
-            }
-          >
-            <Stethoscope size={18} />
-            Manage Doctors
-          </NavLink>
+      <NavLink to="/admin/patients" style={navItem}>
+        <Users size={16} />
+        Patients
+      </NavLink>
 
-          <NavLink
-            to="/admin/add-doctor"
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${
-                isActive
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-700 hover:bg-blue-50"
-              }`
-            }
-          >
-            <UserPlus size={18} />
-            Add Doctor
-          </NavLink>
+      {/* OPERATIONS */}
+      <div style={sectionTitle}>OPERATIONS</div>
 
-          <NavLink
-            to="/admin/patients"
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${
-                isActive
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-700 hover:bg-blue-50"
-              }`
-            }
-          >
-            <Users size={18} />
-            Manage Patients
-          </NavLink>
+      <NavLink to="/admin/appointments" style={navItem}>
+        <Calendar size={16} />
+        Appointments
+      </NavLink>
 
-          <NavLink
-            to="/admin/appointments"
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${
-                isActive
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-700 hover:bg-blue-50"
-              }`
-            }
-          >
-            <CalendarDays size={18} />
-            Appointments
-          </NavLink>
-        </div>
+      <NavLink to="/admin/payments" style={navItem}>
+        <CreditCard size={16} />
+        Payments
+      </NavLink>
 
-        {/* System */}
-        <div>
-          <p className="text-xs font-semibold text-gray-400 mb-2">SYSTEM</p>
+      {/* COMPLIANCE */}
+      <div style={sectionTitle}>COMPLIANCE</div>
 
-          <NavLink
-            to="/admin/settings"
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${
-                isActive
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-700 hover:bg-blue-50"
-              }`
-            }
-          >
-            <Settings size={18} />
-            Settings
-          </NavLink>
-        </div>
-      </nav>
+      {/* 🔥 FIXED ROUTE (WAS /admin/kyc ❌) */}
+      <NavLink to="/admin/doctor-kyc" style={navItem}>
+        <ShieldCheck size={16} />
+        Doctor KYC
+      </NavLink>
 
-      {/* Logout */}
-      <div className="mt-auto p-6">
+      <NavLink to="/admin/audit-logs" style={navItem}>
+        <FileSearch size={16} />
+        Audit Logs
+      </NavLink>
+
+      <NavLink to="/admin/sla" style={navItem}>
+        <ShieldCheck size={16} />
+        SLA Monitor
+      </NavLink>
+
+      {/* SYSTEM */}
+      <div style={sectionTitle}>SYSTEM</div>
+
+      <NavLink to="/admin/notifications" style={navItem}>
+        <Bell size={16} />
+        Notifications
+      </NavLink>
+
+      <NavLink to="/admin/settings" style={navItem}>
+        <Settings size={16} />
+        Settings
+      </NavLink>
+
+      {/* LOGOUT */}
+      <div style={{ marginTop: "auto" }}>
         <button
-          onClick={() => {
-            logout();
-            navigate("/auth");
+          onClick={logout}
+          style={{
+            width: "100%",
+            display: "flex",
+            alignItems: "center",
+            gap: "12px",
+            padding: "12px 14px",
+            background: "none",
+            border: "none",
+            fontSize: "14px",
+            fontWeight: 600,
+            color: "#dc2626",
+            cursor: "pointer",
           }}
-          className="w-full bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl text-sm font-semibold shadow"
         >
+          <LogOut size={16} />
           Logout
         </button>
       </div>

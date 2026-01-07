@@ -1,15 +1,17 @@
-import React from "react";
-
-export default function StatCard({ label, value, icon: Icon }) {
+function StatCard({ title, value, icon, gradient }) {
   return (
-    <div className="p-5 bg-white rounded-xl shadow border flex items-center gap-4">
-      <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
-        <Icon className="w-6 h-6 text-blue-600" />
-      </div>
+    <div
+      className={`bg-gradient-to-br ${gradient} text-white rounded-2xl p-6 shadow-lg hover:scale-[1.02] transition`}
+    >
+      <div className="flex justify-between items-center">
+        <div>
+          <p className="text-sm opacity-80">{title}</p>
+          <p className="text-4xl font-bold mt-1">{value}</p>
+        </div>
 
-      <div>
-        <p className="text-sm text-slate-500">{label}</p>
-        <p className="text-2xl font-bold text-slate-800">{value}</p>
+        <div className="bg-white/20 p-3 rounded-xl">
+          {icon}
+        </div>
       </div>
     </div>
   );

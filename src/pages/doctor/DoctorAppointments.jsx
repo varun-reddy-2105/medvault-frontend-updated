@@ -1,79 +1,84 @@
-import React, { useEffect, useState } from "react";
-import DoctorLayout from "../../layouts/DoctorLayout";
-import api from "../../api/axios";
-import PrimaryButton from "../../components/ui/PrimaryButton";
+import { useEffect, useState } from "react";
+import { Calendar, Video, Hospital } from "lucide-react";
+import Card from "../../components/ui/Card";
 import StatusBadge from "../../components/ui/StatusBadge";
+import Skeleton from "../../components/ui/Skeleton";
+import { getDoctorAppointments } from "../../services/doctorService";
 
 export default function DoctorAppointments() {
   const [appointments, setAppointments] = useState([]);
-
-  const load = async () => {
-    const res = await api.get("/doctor/appointments");
-    setAppointments(res.data);
-  };
-
-  const updateStatus = async (id, status) => {
-    await api.put(`/doctor/appointments/${id}/status?status=${status}`);
-    load();
-  };
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    load();
+    getDoctorAppointments()
+      .then((res) => {
+        setAppointments(res || []);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
   }, []);
 
-  return (
-    <DoctorLayout>
-      <h1 className="text-2xl font-bold mb-5">Appointments</h1>
-
-      <div className="bg-white rounded-xl border shadow-sm overflow-x-auto">
-        <table className="min-w-full text-sm">
-          <thead className="bg-slate-50">
-            <tr>
-              <th className="px-4 py-3 text-left">Patient</th>
-              <th className="px-4 py-3 text-left">Date</th>
-              <th className="px-4 py-3 text-left">Time</th>
-              <th className="px-4 py-3 text-left">Status</th>
-              <th className="px-4 py-3 text-right">Actions</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {appointments.map(a => (
-              <tr key={a.id} className="border-t">
-                <td className="px-4 py-3">{a.patientName}</td>
-                <td className="px-4 py-3">{a.date}</td>
-                <td className="px-4 py-3">{a.time}</td>
-                <td className="px-4 py-3">
-                  <StatusBadge status={a.status} />
-                </td>
-                <td className="px-4 py-3 text-right space-x-2">
-                  {a.status === "PENDING" && (
-                    <>
-                      <PrimaryButton onClick={() => updateStatus(a.id, "APPROVED")}>
-                        Approve
-                      </PrimaryButton>
-                      <button
-                        onClick={() => updateStatus(a.id, "REJECTED")}
-                        className="px-3 py-1 text-xs rounded border text-red-600"
-                      >
-                        Reject
-                      </button>
-                    </>
-                  )}
-
-                  {a.status === "APPROVED" && (
-                    <PrimaryButton
-                      onClick={() => window.location.href = `/doctor/consultation/${a.id}`}
-                    >
-                      Start Consultation
-                    </PrimaryButton>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+  /* ================= LOADING ================= */
+  if (loading) {
+    return (
+      <div className="space-y-4">
+        {[1, 2, 3].map((i) => (
+          <Skeleton key={i} height="h-24" />
+        ))}
       </div>
-    </DoctorLayout>
+    );
+  }
+
+  /* ================= EMPTY STATE ================= */
+  if (appointments.length === 0) {
+    return (
+      <Card className="p-10 text-center">
+        <Calendar size={40} className="mx-auto text-slate-400 mb-3" />
+        <h3 className="text-lg font-semibold">No Appointments</h3>
+        <p className="text-slate-500 mt-1">
+          You don’t have any appointments scheduled yet.
+        </p>
+      </Card>
+    );
+  }
+
+  /* ================= LIST ================= */
+  return (
+    <div className="space-y-4">
+      {appointments.map((a) => (
+        <Card
+          key={a.id}
+          className="p-5 flex justify-between items-center hover:shadow-md transition"
+        >
+          {/* LEFT */}
+          <div>
+            <h4 className="font-medium">{a.patientName}</h4>
+            <p className="text-sm text-slate-500">
+              {a.date} • {a.time}
+            </p>
+
+            <div className="flex items-center gap-2 mt-2 text-sm text-slate-600">
+              {a.mode === "ONLINE" ? (
+                <>
+                  <Video size={16} /> Online Consultation
+                </>
+              ) : (
+                <>
+                  <Hospital size={16} /> In-Clinic Visit
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* RIGHT */}
+          <div className="flex items-center gap-3">
+            <StatusBadge status={a.status} />
+            <button className="px-4 py-2 rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-700">
+              View
+            </button>
+          </div>
+        </Card>
+      ))}
+    </div>
   );
 }

@@ -1,16 +1,28 @@
 import api from "../api/axios";
 
-export const getPatientAppointments = () =>
-  api.get("/patient/appointments");
+/* PATIENT */
+export const bookAppointment = async (data) => {
+  const res = await api.post("/patient/appointments", data);
+  return res.data;
+};
 
-export const bookAppointment = (data) =>
-  api.post("/patient/appointments", data);
+export const getMyAppointments = async () => {
+  const res = await api.get("/patient/appointments");
+  return res.data;
+};
 
-export const getDoctorAppointments = () =>
-  api.get("/doctor/appointments");
+/* DOCTOR */
+export const getDoctorAppointments = async () => {
+  const res = await api.get("/doctor/appointments");
+  return res.data;
+};
 
-export const acceptAppointment = (id) =>
-  api.put(`/doctor/appointments/${id}/accept`);
+export const approveAppointment = async (id) => {
+  const res = await api.put(`/doctor/appointments/${id}/approve`);
+  return res.data;
+};
 
-export const rejectAppointment = (id) =>
-  api.put(`/doctor/appointments/${id}/reject`);
+export const rejectAppointment = async (id) => {
+  const res = await api.put(`/doctor/appointments/${id}/reject`);
+  return res.data;
+};

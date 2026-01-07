@@ -1,140 +1,53 @@
-import React from "react";
-import { NavLink, useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+import { NavLink } from "react-router-dom";
 import {
-  Stethoscope,
+  LayoutDashboard,
+  CalendarCheck,
   Users,
-  Calendar,
   FileText,
-  User,
-  LogOut
+  UserCircle,
+  LogOut,
 } from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
 
-const avatarDoctor =
-  "https://cdn-icons-png.flaticon.com/512/387/387561.png";
+const linkStyle = ({ isActive }) =>
+  `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium
+   ${isActive ? "bg-blue-50 text-blue-600" : "text-slate-700 hover:bg-slate-100"}`;
 
 export default function DoctorSidebar() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-
-  // 🔒 Role safety
-  if (!user || user.role !== "DOCTOR") return null;
+  const { logout } = useAuth();
 
   return (
-    <aside className="w-72 bg-white border-r shadow-md p-6 flex flex-col h-full overflow-y-auto">
+    <div className="space-y-2">
+      <h2 className="text-xl font-semibold text-blue-600 mb-8">
+        🩺 Doctor Panel
+      </h2>
 
-      {/* Branding */}
-      <h1 className="text-2xl font-extrabold text-sky-700">MedVault</h1>
-      <p className="text-xs text-slate-500 -mt-1">Clinical Data Vault</p>
-      <p className="text-xs font-bold text-sky-600 mt-3 tracking-widest">
-        DOCTOR PANEL
-      </p>
+      <NavLink to="/doctor/dashboard" className={linkStyle}>
+        <LayoutDashboard size={18} /> Dashboard
+      </NavLink>
 
-      {/* Profile */}
-      <div className="flex flex-col items-center mt-8 mb-6">
-        <img
-          src={avatarDoctor}
-          alt="Doctor Avatar"
-          className="w-24 h-24 rounded-full border-4 border-sky-300 shadow-md"
-        />
+      <NavLink to="/doctor/appointments" className={linkStyle}>
+        <CalendarCheck size={18} /> Appointments
+      </NavLink>
 
-        <h2 className="mt-3 text-base font-semibold text-slate-800">
-          Doctor #{user.userId}
-        </h2>
+      <NavLink to="/doctor/patients" className={linkStyle}>
+        <Users size={18} /> Patients
+      </NavLink>
 
-        <p className="text-sm text-slate-500">Doctor</p>
+      <NavLink to="/doctor/prescriptions" className={linkStyle}>
+        <FileText size={18} /> Prescriptions
+      </NavLink>
 
-        <span className="mt-2 bg-green-100 text-green-700 px-3 py-1 text-xs font-semibold rounded-full">
-          ● Online
-        </span>
-      </div>
+      <NavLink to="/doctor/profile" className={linkStyle}>
+        <UserCircle size={18} /> Profile
+      </NavLink>
 
-      {/* Navigation */}
-      <nav className="space-y-2 text-sm font-medium text-slate-700">
-        <NavLink
-          to="/doctor"
-          end
-          className={({ isActive }) =>
-            `flex items-center gap-3 p-3 rounded-xl transition ${
-              isActive
-                ? "bg-sky-600 text-white"
-                : "hover:bg-blue-50"
-            }`
-          }
-        >
-          <Stethoscope className="w-5 h-5" />
-          Dashboard
-        </NavLink>
-
-        <NavLink
-          to="/doctor/appointments"
-          className={({ isActive }) =>
-            `flex items-center gap-3 p-3 rounded-xl transition ${
-              isActive
-                ? "bg-sky-600 text-white"
-                : "hover:bg-blue-50"
-            }`
-          }
-        >
-          <Calendar className="w-5 h-5" />
-          Appointments
-        </NavLink>
-
-        <NavLink
-          to="/doctor/patients"
-          className={({ isActive }) =>
-            `flex items-center gap-3 p-3 rounded-xl transition ${
-              isActive
-                ? "bg-sky-600 text-white"
-                : "hover:bg-blue-50"
-            }`
-          }
-        >
-          <Users className="w-5 h-5" />
-          My Patients
-        </NavLink>
-
-        <NavLink
-          to="/doctor/reports"
-          className={({ isActive }) =>
-            `flex items-center gap-3 p-3 rounded-xl transition ${
-              isActive
-                ? "bg-sky-600 text-white"
-                : "hover:bg-blue-50"
-            }`
-          }
-        >
-          <FileText className="w-5 h-5" />
-          Reports
-        </NavLink>
-
-        <NavLink
-          to="/doctor/profile"
-          className={({ isActive }) =>
-            `flex items-center gap-3 p-3 rounded-xl transition ${
-              isActive
-                ? "bg-sky-600 text-white"
-                : "hover:bg-blue-50"
-            }`
-          }
-        >
-          <User className="w-5 h-5" />
-          Profile
-        </NavLink>
-      </nav>
-
-      {/* Logout */}
       <button
-        onClick={() => {
-          logout();
-          navigate("/auth");
-        }}
-        className="mt-auto bg-red-500 text-white p-3 rounded-xl font-semibold
-                   flex items-center justify-center gap-2 hover:bg-red-600"
+        onClick={logout}
+        className="flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-xl w-full mt-6"
       >
-        <LogOut className="w-5 h-5" />
-        Logout
+        <LogOut size={18} /> Logout
       </button>
-    </aside>
+    </div>
   );
 }

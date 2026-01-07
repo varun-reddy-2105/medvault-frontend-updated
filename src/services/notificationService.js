@@ -1,58 +1,47 @@
-// src/services/notificationService.js
+import api from "../api/axios";
 
-const STORAGE_KEY = "mv_notifications";
+/* ======================================================
+   PATIENT / DOCTOR / ADMIN NOTIFICATIONS
+====================================================== */
 
-// get all notifications
-export const getNotifications = () => {
-  return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+// Get notifications for logged-in user
+export const getNotifications = async () => {
+  // 🔹 Backend version (later)
+  // const res = await api.get("/notifications");
+  // return res.data;
+
+  // 🔹 Dummy notifications (industry-style)
+  return [
+    {
+      id: 1,
+      title: "Appointment Confirmed",
+      message: "Your appointment with Dr. Rajesh Kumar is confirmed.",
+      time: "5 mins ago",
+      type: "success",
+    },
+    {
+      id: 2,
+      title: "Prescription Uploaded",
+      message: "Doctor uploaded a new prescription.",
+      time: "2 hours ago",
+      type: "info",
+    },
+    {
+      id: 3,
+      title: "Payment Successful",
+      message: "₹500 payment completed successfully.",
+      time: "Yesterday",
+      type: "success",
+    },
+  ];
 };
 
-// save notifications
-const save = (list) => {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+// Mark notification as read (dummy)
+export const markAsRead = async (id) => {
+  return { success: true };
 };
 
-// add new notification
-export const pushNotification = (notif) => {
-  const list = getNotifications();
-
-  const newNotif = {
-    id: Date.now(),
-    title: notif.title,
-    message: notif.message,
-    type: notif.type || "info",
-    timestamp: new Date().toISOString(),
-    read: false,
-  };
-
-  list.unshift(newNotif); // add to top
-  save(list);
-
-  return newNotif;
-};
-
-// mark one as read
-export const markAsRead = (id) => {
-  const list = getNotifications();
-  const updated = list.map((n) =>
-    n.id === id ? { ...n, read: true } : n
-  );
-  save(updated);
-};
-
-// mark all read
-export const markAllRead = () => {
-  const list = getNotifications();
-  const updated = list.map((n) => ({ ...n, read: true }));
-  save(updated);
-};
-
-// unread count
-export const getUnreadCount = () => {
-  return getNotifications().filter((n) => !n.read).length;
-};
-
-// delete all notifications
-export const clearNotifications = () => {
-  localStorage.removeItem(STORAGE_KEY);
+// Clear all notifications
+export const clearNotifications = async () => {
+  return { success: true };
 };

@@ -1,27 +1,24 @@
-import React, { useEffect, useState } from "react";
-import DoctorLayout from "../../layouts/DoctorLayout";
-import api from "../../api/axios";
+import { useEffect, useState } from "react";
+import Card from "../../components/ui/Card";
+import { getAssignedPatients } from "../../services/doctorService";
 
-export default function AssignedPatients() {
+export default function DoctorPatients() {
   const [patients, setPatients] = useState([]);
 
   useEffect(() => {
-    api.get("/doctor/patients").then(res => setPatients(res.data));
+    getAssignedPatients().then(setPatients);
   }, []);
 
   return (
-    <DoctorLayout>
-      <h1 className="text-2xl font-bold mb-4">My Patients</h1>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        {patients.map(p => (
-          <div key={p.id} className="bg-white p-4 rounded-xl border shadow-sm">
-            <h3 className="font-semibold">{p.fullName}</h3>
-            <p className="text-sm text-slate-500">{p.email}</p>
-            <p className="text-xs text-slate-400">Age: {p.age}</p>
-          </div>
-        ))}
-      </div>
-    </DoctorLayout>
+    <div className="space-y-4">
+      {patients.map((p) => (
+        <Card key={p.id} className="p-4">
+          <h3 className="font-semibold">{p.name}</h3>
+          <p className="text-sm text-slate-500">
+            {p.condition} • Last visit: {p.lastVisit}
+          </p>
+        </Card>
+      ))}
+    </div>
   );
 }

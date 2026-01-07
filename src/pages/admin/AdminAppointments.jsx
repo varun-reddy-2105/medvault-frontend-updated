@@ -1,93 +1,159 @@
-import React, { useEffect, useState } from "react";
-import DashboardLayout from "../../components/ui/DashboardLayout";
-import AnalyticsCard from "../../components/ui/AnalyticsCard";
-import StatusBadge from "../../components/ui/StatusBadge";
-
-// TEMP data (replace with /api/admin/appointments)
-const appointments = [
-  {
-    id: "APT-1001",
-    patient: "Rahul Verma",
-    doctor: "Dr. Ananya Singh",
-    specialization: "Cardiology",
-    date: "2025-12-12",
-    time: "10:30 AM",
-    status: "PENDING",
-  },
-  {
-    id: "APT-1002",
-    patient: "Sneha Reddy",
-    doctor: "Dr. Kiran Rao",
-    specialization: "Dermatology",
-    date: "2025-12-12",
-    time: "11:00 AM",
-    status: "COMPLETED",
-  },
-  {
-    id: "APT-1003",
-    patient: "Amit Sharma",
-    doctor: "Dr. Sameer Patel",
-    specialization: "Orthopedic",
-    date: "2025-12-13",
-    time: "12:15 PM",
-    status: "ACCEPTED",
-  },
-];
+import { useEffect, useState } from "react";
+import {
+  getAllAppointments,
+  cancelAppointment,
+} from "../../services/adminService";
 
 export default function AdminAppointments() {
-  const [loading, setLoading] = useState(false);
+  const [appointments, setAppointments] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadAppointments();
+  }, []);
+
+  const loadAppointments = async () => {
+    setLoading(true);
+    const res = await getAllAppointments();
+    setAppointments(res);
+    setLoading(false);
+  };
+
+  const handleCancel = async (id) => {
+    if (!window.confirm("Cancel this appointment?")) return;
+    await cancelAppointment(id);
+    loadAppointments();
+  };
 
   return (
-    <DashboardLayout
-      title="Appointments"
-      subtitle="Monitor, filter and manage all hospital appointments"
-    >
-      <AnalyticsCard title="All Appointments">
-        {loading ? (
-          <p className="text-sm text-gray-500">Loading appointments...</p>
-        ) : appointments.length === 0 ? (
-          <p className="text-sm text-gray-500 py-6 text-center">
-            No appointments found
-          </p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-gray-50 text-gray-600">
-                <tr>
-                  <th className="px-3 py-2 text-left">ID</th>
-                  <th className="px-3 py-2 text-left">Patient</th>
-                  <th className="px-3 py-2 text-left">Doctor</th>
-                  <th className="px-3 py-2 text-left">Specialization</th>
-                  <th className="px-3 py-2 text-left">Date</th>
-                  <th className="px-3 py-2 text-left">Time</th>
-                  <th className="px-3 py-2 text-left">Status</th>
-                </tr>
-              </thead>
+    <div>
+      {/* HEADER */}
+      <div style={{ marginBottom: 24 }}>
+        <h1 style={{ fontSize: 22, fontWeight: 700 }}>
+          Appointment Control
+        </h1>
+        <p style={{ color: "#64748b" }}>
+          View and override all system appointments
+        </p>
+      </div>
 
-              <tbody>
-                {appointments.map((apt) => (
-                  <tr
-                    key={apt.id}
-                    className="border-t hover:bg-gray-50"
+      {/* TABLE */}
+      <div
+        style={{
+          background: "#ffffff",
+          border: "1px solid #e2e8f0",
+          borderRadius: 8,
+          overflow: "hidden",
+        }}
+      >
+        <table style={{ width: "100%", borderCollapse: "collapse" }}>
+          <thead>
+            <tr
+              style={{
+                background: "#f8fafc",
+                fontSize: 13,
+                color: "#64748b",
+                textAlign: "left",
+              }}
+            >
+              <th style={th}>Patient</th>
+              <th style={th}>Doctor</th>
+              <th style={th}>Date</th>
+              <th style={th}>Time</th>
+              <th style={th}>Status</th>
+              <th style={{ ...th, textAlign: "right" }}>
+                Actions
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {loading && (
+              <tr>
+                <td colSpan="6" style={{ padding: 24 }}>
+                  Loading appointments...
+                </td>
+              </tr>
+            )}
+
+            {!loading && appointments.length === 0 && (
+              <tr>
+                <td colSpan="6" style={{ padding: 24 }}>
+                  No appointments found
+                </td>
+              </tr>
+            )}
+
+            {appointments.map((a) => (
+              <tr key={a.id} style={{ borderTop: "1px solid #e2e8f0" }}>
+                <td style={td}>{a.patientName}</td>
+                <td style={td}>{a.doctorName}</td>
+                <td style={td}>{a.date}</td>
+                <td style={td}>{a.timeSlot}</td>
+                <td style={td}>
+                  <span
+                    style={
+                      a.status === "CANCELLED"
+                        ? cancelledPill
+                        : statusPill
+                    }
                   >
-                    <td className="px-3 py-2 font-medium">{apt.id}</td>
-                    <td className="px-3 py-2">{apt.patient}</td>
-                    <td className="px-3 py-2">{apt.doctor}</td>
-                    <td className="px-3 py-2 text-blue-600">
-                      {apt.specialization}
-                    </td>
-                    <td className="px-3 py-2">{apt.date}</td>
-                    <td className="px-3 py-2">{apt.time}</td>
-                    <td className="px-3 py-2">
-                      <StatusBadge status={apt.status} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </AnalyticsCard>
-    </DashboardLayout>
+                    {a.status}
+                  </span>
+                </td>
+                <td style={{ ...td, textAlign: "right" }}>
+                  {a.status !== "CANCELLED" && (
+                    <button
+                      onClick={() => handleCancel(a.id)}
+                      style={dangerBtn}
+                    >
+                      Cancel
+                    </button>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }
+
+/* ===================== STYLES ===================== */
+
+const th = {
+  padding: "12px 16px",
+};
+
+const td = {
+  padding: "14px 16px",
+  fontSize: 14,
+};
+
+const statusPill = {
+  padding: "4px 10px",
+  fontSize: 12,
+  borderRadius: 999,
+  background: "#e0f2fe",
+  color: "#0369a1",
+  fontWeight: 600,
+};
+
+const cancelledPill = {
+  padding: "4px 10px",
+  fontSize: 12,
+  borderRadius: 999,
+  background: "#fef2f2",
+  color: "#991b1b",
+  fontWeight: 600,
+};
+
+const dangerBtn = {
+  padding: "6px 12px",
+  background: "#dc2626",
+  color: "#ffffff",
+  border: "none",
+  borderRadius: 4,
+  cursor: "pointer",
+};

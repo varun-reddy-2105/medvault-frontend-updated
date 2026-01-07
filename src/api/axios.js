@@ -5,14 +5,10 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  if (config.url.startsWith("/auth")) return config;
-
-  const stored = localStorage.getItem("auth");
-  if (stored) {
-    const { token } = JSON.parse(stored);
+  const token = localStorage.getItem("token");
+  if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
-
   return config;
 });
 
